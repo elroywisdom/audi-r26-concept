@@ -45,9 +45,18 @@ const Footer = () => {
           <span className="copyright">© 2026 AUDI SPORT GMBH</span>
         </div>
 
+        {/* LEGAL DISCLAIMER (ADDED) */}
+        <div className="legal-block">
+          <p>
+            This project is a non-commercial personal portfolio work. It is a conceptual design exercise 
+            and is not affiliated with, endorsed by, or sponsored by Audi AG. All trademarks and logos 
+            are the property of their respective owners.
+          </p>
+        </div>
+
       </div>
 
-     <style jsx>{`
+      <style jsx>{`
         .footer-section {
           background-color: #050505;
           color: #fff;
@@ -79,8 +88,7 @@ const Footer = () => {
           display: flex;
           align-items: center;
           gap: 1rem;
-          /* TWEAK 1: Brighter border line */
-          border-bottom: 1px solid #666; 
+          border-bottom: 1px solid #666;
           padding-bottom: 1rem;
           max-width: 600px;
         }
@@ -107,7 +115,6 @@ const Footer = () => {
           font-size: 0.9rem;
           cursor: pointer;
           transition: 0.3s;
-          /* TWEAK 2: Ensure it doesn't wrap on small screens */
           white-space: nowrap; 
         }
         .submit-btn:hover { color: var(--ignite); }
@@ -152,10 +159,8 @@ const Footer = () => {
           font-size: 15vw; 
           line-height: 0.8;
           font-weight: 700;
-          /* TWEAK 3: Much more visible color */
           color: rgba(255,255,255,0.1); 
           user-select: none;
-          /* Fix for the cut-off look */
           transform: translateY(10%); 
         }
         .copyright {
@@ -165,6 +170,26 @@ const Footer = () => {
           margin-bottom: 1.5vw;
         }
 
+        /* --- NEW LEGAL DISCLAIMER STYLES --- */
+        .legal-block {
+          margin-top: 4rem;
+          padding-top: 1rem;
+          border-top: 1px solid #111; /* Very subtle separation */
+          display: flex;
+          justify-content: flex-end; /* Align right to keep it out of the way */
+        }
+        
+        .legal-block p {
+          font-family: var(--font-mono);
+          color: #333; /* Dark grey: Visible but ignores the eye */
+          font-size: 0.65rem;
+          max-width: 500px;
+          line-height: 1.6;
+          text-align: right;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+
         @keyframes blink { 50% { opacity: 0; } }
 
         @media (max-width: 768px) {
@@ -172,6 +197,8 @@ const Footer = () => {
           .links-grid { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem; }
           .watermark { flex-direction: column; align-items: flex-start; }
           .copyright { margin-top: 1rem; }
+          .legal-block { justify-content: flex-start; margin-top: 2rem; }
+          .legal-block p { text-align: left; }
         }
       `}</style>
     </footer>
