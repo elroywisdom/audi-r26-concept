@@ -1,26 +1,193 @@
-@import "tailwindcss";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --ignite: #ff001e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  min-height: 100vh; /* Changed from height: 100% */
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden; /* Prevent horizontal scrollbar */
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Global Reset */
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+  font-weight: normal;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* --- PRELOADER GLOBAL STYLES --- */
+.preloader-container {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  /* UPGRADE 1: Radial Gradient for depth */
+  background: radial-gradient(circle at center, #111 0%, #050505 60%, #000 100%);
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.preloader-content {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.loader-logo {
+  filter: brightness(0) invert(1);
+  margin-bottom: 1rem;
+  /* UPGRADE 2: Subtle breathing on the logo */
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* PROGRESS BAR */
+.progress-track {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #333;
+  border-radius: 50px;
+  padding: 4px;
+  position: relative;
+  /* UPGRADE 3: Subtle glow on the track */
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 15px;
+  transition: width 0.1s linear;
+  min-width: 50px;
+  /* UPGRADE 4: Glow on the white fill */
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+.progress-text {
+  font-family: var(--font-audi);
+  color: #ff001e;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* --- UPDATED PRELOADER TEXT STYLES --- */
+
+.single-status-text {
+  font-family: monospace; /* Use system mono for raw tech feel */
+  font-size: 0.8rem;
+  color: #666;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  height: 30px; /* Fixed height prevents layout jumps */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-label {
+  color: #444; /* Dimmed label */
+}
+
+.current-task {
+  color: #fff; /* Bright text for current task */
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Glow effect */
+}
+
+.blink-cursor {
+  color: #ff001e; /* Audi Red Cursor */
+  animation: fast-blink 0.5s infinite;
+  font-weight: 700;
+}
+
+@keyframes fast-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ENTER BUTTON */
+.action-area {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+  pointer-events: none;
+}
+.action-area.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.enter-btn {
+  font-family: var(--font-audi);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 1rem 3rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  letter-spacing: 0.2em; /* Wide spacing */
+  transition: 0.3s;
+  /* UPGRADE 6: The Pulse Animation */
+  animation: pulse-border 2s infinite;
+}
+
+.enter-btn:hover {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 30px rgba(255,255,255,0.4); /* Big glow on hover */
+  animation: none; /* Stop pulsing on hover */
+}
+
+/* ANIMATIONS */
+@keyframes breathe {
+  0%, 100% { opacity: 0.8; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-border {
+  0% { border-color: rgba(255,255,255,0.3); box-shadow: 0 0 0 rgba(255,255,255,0); }
+  50% { border-color: rgba(255,255,255,0.8); box-shadow: 0 0 15px rgba(255,255,255,0.1); }
+  100% { border-color: rgba(255,255,255,0.3); box-shadow: 0 0 0 rgba(255,255,255,0); }
+}
+
+/* --- FILM GRAIN OVERLAY --- */
+.noise-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; /* Let clicks pass through */
+  z-index: 9000; /* Above content, below cursor/menus */
+  opacity: 0.07; /* Subtle texture */
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg"); /* High perf noise SVG */
+  filter: contrast(170%) brightness(100%);
 }
