@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor"; // <--- Import
 import Navigation from "./components/Navigation"; // <--- Import
+import { Analytics } from "@vercel/analytics/next";
 
 const audiFont = localFont({
   src: [
@@ -36,6 +37,7 @@ export default function RootLayout({
         <SmoothScroll>
           {children}
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
